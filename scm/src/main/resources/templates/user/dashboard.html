@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${loggedInUser.name}+' | Dashboard'">Dashboard Page</title>
+</head>
+
+<body>
+
+    <div id="content">
+        <!-- sidebar -->
+        <div th:if="${loggedInUser}">
+            <div th:replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <div class="sm:pl-64 pt-20 p-6">
+
+            <h1 class="text-3xl font-bold mb-6">
+                Welcome,
+                <span th:text="${loggedInUser.name}"></span> 👋
+            </h1>
+
+            <div class="grid md:grid-cols-3 gap-5 ml-3 mt-10">
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+                    <h2 class="text-lg font-bold">Total Contacts</h2>
+                    <p class="text-3xl mt-2" th:text="${totalContacts}">
+                        0
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+                    <h2 class="text-lg font-bold">
+                        Feedback
+                    </h2>
+                    <p class="text-3xl mt-2">
+                        Available
+                    </p>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow">
+                    <h2 class="text-lg font-bold">
+                        Account Status
+                    </h2>
+                    <p class="text-3xl mt-2 text-green-600">
+                        Active
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+        <div class="mt-8 flex gap-4 sm:pl-64 pt-20 p-6 flex justify-center">
+
+            <a th:href="@{/user/contacts/add}" class="bg-blue-600 text-white px-4 py-2 rounded">
+                Add Contact
+            </a>
+
+            <a th:href="@{/user/contacts}" class="bg-green-600 text-white px-4 py-2 rounded">
+                View Contacts
+            </a>
+
+            <a th:href="@{/user/feedback}" class="bg-purple-600 text-white px-4 py-2 rounded">
+                Feedback
+            </a>
+
+        </div>
+    </div>
+    <script>
+        console.log("Dashboard Page");
+    </script>
+</body>
+
+</html>

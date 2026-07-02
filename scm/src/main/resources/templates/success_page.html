@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUCCESS Page</title>
+</head>
+<body>
+    <div id="content" class="text-center mt-5 md:w-1/2 mx-auto">
+        <div th:replace="message :: messagebox"></div>
+        <a 
+        href="/login"
+        class="bg-green-900 mt-2 text-white px-3 py-2 rounded-lg">Login</a>
+    </div>
+    <script>
+        console.log("SUCCESS PAGE");
+    </script>
+</body>
+</html>

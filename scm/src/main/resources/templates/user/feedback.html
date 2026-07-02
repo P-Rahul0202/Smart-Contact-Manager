@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+<head>
+    <title>Feedback Page</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <!-- Sidebar -->
+    <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="sm:pl-64 pt-20 min-h-screen">
+
+        <div class="flex justify-center items-center py-10 ">
+
+            <div class="bg- dark:bg-gray-800 shadow-lg rounded-lg p-8 w-full max-w-2xl bg-white">
+
+                <h1 class="text-3xl font-bold text-center mb-6 dark:text-gray-300 text-gray-700">
+                    Feedback Form
+                </h1>
+
+                <!-- Success Message -->
+                <div
+                    th:if="${param.success}"
+                    class="bg-green-100 text-green-700 p-3 rounded mb-4"
+                >
+                    Feedback submitted successfully.
+                </div>
+
+                <form
+                    th:action="@{/user/feedback}"
+                    th:object="${feedbackForm}"
+                    method="post"
+                    class="space-y-5"
+                >
+
+                    <!-- Subject -->
+                    <div>
+                        <label class="block mb-2 font-medium dark:text-white text-gray-800">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            th:field="*{subject}"
+                            class="w-full border rounded-lg p-3 dark:bg-gray-700 bg-white dark:text-white"
+                            placeholder="Enter feedback subject"
+                        />
+
+                        <p
+                        th:if="${#fields.hasErrors('subject')}"
+                        th:errors="*{subject}"
+                        class="text-red-500 text-sm mt-1"
+                        ></p>
+                    </div>
+
+                    <!-- Rating -->
+                    <div>
+                        <label class="block mb-2 font-medium dark:text-white text-gray-800">
+                            Rating
+                        </label>
+
+                        <select
+                            th:field="*{rating}"
+                            class="w-full border rounded-lg p-3 dark:bg-gray-700 bg-white dark:text-white"
+                        >
+                            <option value="">Select Rating</option>
+                            <option value="1">⭐ 1 Star</option>
+                            <option value="2">⭐⭐ 2 Stars</option>
+                            <option value="3">⭐⭐⭐ 3 Stars</option>
+                            <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+                            <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                        </select>
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <label class="block mb-2 font-medium dark:text-white text-gray-800">
+                            Message
+                        </label>
+
+                        <textarea
+                            th:field="*{message}"
+                            rows="6"
+                            class="w-full border rounded-lg p-3 dark:bg-gray-700 bg-white dark:text-white"
+                            placeholder="Write your feedback here..."
+                        ></textarea>
+
+                        <p
+                            th:if="${#fields.hasErrors('message')}"
+                            th:errors="*{message}"
+                            class="text-red-500 text-sm mt-1"
+                        ></p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center">
+                        <button
+                            type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
+                        >
+                            Submit Feedback
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    console.log("Feedback Page Loaded");
+</script>
+
+</body>
+</html>

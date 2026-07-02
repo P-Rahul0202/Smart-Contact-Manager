@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html
+  lang="en"
+  th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+<head>
+    <title>Direct Message</title>
+</head>
+
+<body>
+
+<div id="content">
+
+    <!-- Sidebar -->
+    <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="sm:pl-64 pt-20 min-h-screen">
+
+        <div class="flex justify-center items-center py-10">
+
+            <div class="dark:bg-gray-800 shadow-lg rounded-lg p-8 w-full max-w-2xl bg-white">
+
+                <h1 class="text-3xl font-bold text-center mb-6 dark:text-gray-300 text-gray-700">
+                    Direct Message
+                </h1>
+
+                <!-- Success Message -->
+                <div
+                    th:if="${param.success}"
+                    class="bg-green-100 text-green-700 p-3 rounded mb-4"
+                >
+                    Message sent successfully.
+                </div>
+
+                <form
+                    th:action="@{/user/send-message}"
+                    th:object="${directMessageForm}"
+                    method="post"
+                    class="space-y-5"
+                >
+
+                    <!-- Recipient Email -->
+                    <div>
+                        <label class="block mb-2 font-medium dark:text-white text-gray-800">
+                            Recipient Email
+                        </label>
+
+                        <input
+                            type="email"
+                            th:field="*{toEmail}"
+                            class="w-full border rounded-lg p-3 dark:bg-gray-700 bg-white dark:text-white"
+                            placeholder="Enter recipient email"
+                        />
+                    </div>
+
+                    <!-- Subject -->
+                    <div>
+                        <label class="block mb-2 font-medium dark:text-white text-gray-800">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            th:field="*{subject}"
+                            class="w-full border rounded-lg p-3 dark:bg-gray-700 bg-white dark:text-white"
+                            placeholder="Enter subject"
+                        />
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <label class="block mb-2 font-medium dark:text-white text-gray-800">
+                            Message
+                        </label>
+
+                        <textarea
+                            th:field="*{message}"
+                            rows="8"
+                            class="w-full border rounded-lg p-3 dark:bg-gray-700 bg-white dark:text-white"
+                            placeholder="Write your message here..."
+                        ></textarea>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="flex justify-center gap-4">
+
+                        <button
+                            type="reset"
+                            class="bg-gray-500 hover:bg-gray-600 dark:text-white px-6 py-3 rounded-lg"
+                        >
+                            Clear
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
+                        >
+                            Send Message
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    console.log("Direct Message Page Loaded");
+</script>
+
+</body>
+</html>
